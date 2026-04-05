@@ -10,6 +10,8 @@ import PerformanceComp from './pages/PerformanceComp';
 import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import ShareableResults from './pages/ShareableResults';
 import RecoveryPlan from './pages/RecoveryPlan';
+import Methodology from './pages/Methodology';
+import TargetAudience from './pages/TargetAudience';
 import { AppProvider } from './context/AppContext';
 
 function App() {
@@ -19,6 +21,8 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/methodology" element={<Methodology />} />
+          <Route path="/audience" element={<TargetAudience />} />
           <Route path="/test-intro" element={<TestIntro />} />
           <Route path="/assessment" element={<AssessmentEditor />} />
           <Route path="/debugging" element={<DebuggingChallenge />} />

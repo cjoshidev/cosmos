@@ -242,7 +242,7 @@ export default function PerformanceComp() {
 </div>
 {/* Detailed Breakdown Button */}
 <div className="mt-12 flex justify-center">
-<button className="group flex flex-col items-center gap-2">
+<button onClick={() => navigate('/dashboard')} className="group flex flex-col items-center gap-2">
 <div className="px-10 py-4 bg-surface-container-highest rounded-full border border-outline-variant/20 hover:border-primary/50 text-on-surface font-bold transition-all flex items-center gap-3">
 <span>View Detailed Breakdown</span>
 <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>

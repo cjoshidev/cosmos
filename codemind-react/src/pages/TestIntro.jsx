@@ -153,7 +153,7 @@ export default function TestIntro() {
 <button className="px-10 py-5 rounded-full bg-surface-container-highest text-white font-headline font-bold hover:bg-surface-bright transition-all active:scale-95 w-full sm:w-auto">
             View Sample
           </button>
-<button className="px-12 py-5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-headline font-bold shadow-[0_8px_30px_rgb(93,33,223,0.3)] hover:shadow-[0_8px_40px_rgb(93,33,223,0.5)] transition-all active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-3">
+<button onClick={() => navigate('/assessment')} className="px-12 py-5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-headline font-bold shadow-[0_8px_30px_rgb(93,33,223,0.3)] hover:shadow-[0_8px_40px_rgb(93,33,223,0.5)] transition-all active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-3">
 <span>Begin Test</span>
 <span className="material-symbols-outlined text-lg">arrow_forward</span>
 </button>

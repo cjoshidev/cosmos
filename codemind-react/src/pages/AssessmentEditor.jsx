@@ -1,8 +1,41 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTelemetry } from '../hooks/useTelemetry';
+import { evaluateCode } from '../utils/evaluator';
+import { useAppContext } from '../context/AppContext';
 
 export default function AssessmentEditor() {
   const navigate = useNavigate();
+  const { userState, updateState } = useAppContext();
+  const telemetry = useTelemetry();
+  
+  const [code, setCode] = useState(`import numpy as np\nfrom collections import deque\n\nclass LabyrinthWeaver:\n    def __init__(self, dimensions, seed):\n        self.dim = dimensions\n        self.rng = np.random.default_rng(hash(seed))\n        self.grid = np.zeros(dimensions, dtype=np.uint8)\n\n    def generate(self):\n        # Start weaving the 3D structure\n        visited = set()\n        start_node = (0, 0, 0)\n        # TODO: Implement Prim's algorithm for 3D sparse matrix\n        pass\n\n    def verify_non_euclidean(self):\n        return True\n\n# Main execution entry\nsolver = LabyrinthWeaver([10, 10, 5], "NEON_ARCHITECT")\nresult = solver.generate()`);
+  const [consoleOutput, setConsoleOutput] = useState([]);
+  const [isEvaluating, setIsEvaluating] = useState(false);
+  const [warningMsg, setWarningMsg] = useState(null);
+
+  useEffect(() => {
+    const onWarning = (e) => {
+      setWarningMsg(e.detail.message);
+      setTimeout(() => setWarningMsg(null), 3000);
+    };
+    window.addEventListener('telemetry_warning', onWarning);
+    return () => window.removeEventListener('telemetry_warning', onWarning);
+  }, []);
+
+  const handleRunCode = async () => {
+    setIsEvaluating(true);
+    setConsoleOutput([]);
+    
+    const onLog = (msg) => {
+      setConsoleOutput(prev => [...prev, msg]);
+    }
+    
+    const results = await evaluateCode(code, userState.metrics, onLog);
+    updateState({ assessmentScore: results.finalScore });
+    setIsEvaluating(false);
+  };
+  
   return (
     <div className="w-full flex-grow">
       
@@ -22,8 +55,8 @@ export default function AssessmentEditor() {
 <span className="material-symbols-outlined text-primary text-lg" data-icon="timer">timer</span>
 <span className="font-label text-sm font-medium tracking-tight">42:15</span>
 </div>
-<button className="px-5 py-2 text-sm font-bold font-headline bg-surface-container-highest text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-bright">Run Code</button>
-<button className="px-6 py-2 text-sm font-bold font-headline bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl active:scale-95 transition-transform">Submit</button>
+<button onClick={handleRunCode} disabled={isEvaluating} className="px-5 py-2 text-sm font-bold font-headline bg-surface-container-highest text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-bright">{isEvaluating ? 'Running...' : 'Run Code'}</button>
+<button onClick={() => navigate('/debugging')} className="px-6 py-2 text-sm font-bold font-headline bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl active:scale-95 transition-transform">Submit</button>
 <div className="flex items-center ml-2 border-l border-outline-variant/20 pl-4">
 <span className="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-white transition-colors" data-icon="account_circle">account_circle</span>
 </div>
@@ -135,36 +168,20 @@ export default function AssessmentEditor() {
 </div>
 {/* Monaco Style Content */}
 <div className="flex-1 flex font-mono text-sm leading-relaxed overflow-hidden relative">
-{/* Line Numbers */}
-<div className="w-12 bg-surface-container-lowest text-outline-variant/40 text-right pr-3 py-6 select-none border-r border-outline-variant/5">
-                    1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12<br/>13<br/>14<br/>15<br/>16<br/>17<br/>18<br/>19<br/>20<br/>21<br/>22
-                </div>
-{/* Code Area */}
-<div className="flex-1 py-6 px-6 overflow-auto bg-surface-container-lowest relative">
-<div className="absolute inset-0 opacity-10 pointer-events-none" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, #494456 1px, transparent 0)', backgroundSize: '24px 24px'}}></div>
-<div className="relative z-10">
-<span className="text-primary-container font-bold italic">import</span> numpy <span className="text-primary-container font-bold italic">as</span> np<br/>
-<span className="text-primary-container font-bold italic">from</span> collections <span className="text-primary-container font-bold italic">import</span> deque<br/><br/>
-<span className="text-tertiary">class</span> <span className="text-secondary">LabyrinthWeaver</span>:<br/>
-                            <span className="text-primary-container font-bold italic">def</span> <span className="text-secondary">__init__</span>(self, dimensions, seed):<br/>
-                                self.dim = dimensions<br/>
-                                self.rng = np.random.default_rng(hash(seed))<br/>
-                                self.grid = np.zeros(dimensions, dtype=np.uint8)<br/><br/>
-                            <span className="text-primary-container font-bold italic">def</span> <span className="text-secondary">generate</span>(self):<br/>
-                                <span className="text-on-surface-variant italic"># Start weaving the 3D structure</span><br/>
-                                visited = set()<br/>
-                                start_node = (0, 0, 0)<br/>
-                                <span className="text-on-surface-variant italic"># TODO: Implement Prim's algorithm for 3D sparse matrix</span><br/>
-                                <span className="text-primary-container font-bold italic">pass</span><br/><br/>
-                            <span className="text-primary-container font-bold italic">def</span> <span className="text-secondary">verify_non_euclidean</span>(self):<br/>
-                                <span className="text-on-surface-variant italic"># Verify architectural integrity</span><br/>
-                                <span className="text-primary-container font-bold italic">return</span> True<br/><br/>
-<span className="text-on-surface-variant italic"># Main execution entry</span><br/>
-                        solver = LabyrinthWeaver([10, 10, 5], <span className="text-tertiary">"NEON_ARCHITECT"</span>)<br/>
-                        result = solver.generate()<br/>
-<span className="bg-primary/20 border-l-2 border-primary px-1">print(f"Matrix Weave Complete: {"{"}solver.verify_non_euclidean(){"}"}")</span>
-</div>
-</div>
+  <textarea 
+    value={code}
+    onChange={(e) => setCode(e.target.value)}
+    onCopy={telemetry.handleCopy}
+    onPaste={telemetry.handlePaste}
+    onKeyDown={telemetry.handleKeyDown}
+    className="w-full h-full bg-surface-container-lowest text-[#e3e2e7] p-6 font-mono text-sm outline-none resize-none whitespace-pre relative z-20"
+    spellCheck="false"
+  />
+  {warningMsg && (
+    <div className="absolute top-4 right-4 bg-error-container text-on-error-container px-4 py-2 rounded shadow-lg z-50 animate-bounce">
+      {warningMsg}
+    </div>
+  )}
 </div>
 {/* Bottom Console Area */}
 <div className="h-32 bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col">
@@ -175,22 +192,18 @@ export default function AssessmentEditor() {
 <span className="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant hover:text-white cursor-pointer">Debug Console</span>
 </div>
 <div className="flex-1 p-4 font-mono text-xs text-on-surface-variant overflow-y-auto">
-<div className="flex gap-2">
-<span className="text-secondary">➜</span>
-<span>Compiling <span className="text-primary">solution.py</span>...</span>
-</div>
-<div className="flex gap-2 mt-1">
-<span className="text-secondary">➜</span>
-<span className="text-on-surface">Successfully built in 242ms</span>
-</div>
-<div className="flex gap-2 mt-1">
-<span className="text-secondary">➜</span>
-<span>[DEBUG] System resource allocation optimized. AI Co-pilot: <span className="text-error">OFF</span></span>
-</div>
-<div className="flex gap-2 mt-2 group cursor-pointer">
-<span className="text-primary">_</span>
-<span className="bg-surface-container-highest/50 px-1 rounded animate-pulse">Waiting for input...</span>
-</div>
+  {consoleOutput.length === 0 && (
+    <div className="flex gap-2 mt-2 group cursor-pointer">
+      <span className="text-primary">_</span>
+      <span className="bg-surface-container-highest/50 px-1 rounded animate-pulse">Waiting for execution...</span>
+    </div>
+  )}
+  {consoleOutput.map((msg, idx) => (
+    <div key={idx} className="flex gap-2 mt-1">
+      <span className="text-secondary">➜</span>
+      <span className="text-on-surface" dangerouslySetInnerHTML={{__html: msg}} />
+    </div>
+  ))}
 </div>
 </div>
 </section>

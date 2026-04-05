@@ -1,8 +1,13 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAppContext } from '../context/AppContext';
 
 export default function AnalyticsDashboard() {
   const navigate = useNavigate();
+  const { userState } = useAppContext();
+  const score = userState.assessmentScore !== null ? Math.round(userState.assessmentScore) : 72;
+  const metrics = userState.metrics;
+
   return (
     <div className="w-full flex-grow">
       
@@ -82,7 +87,7 @@ export default function AnalyticsDashboard() {
 <span className="material-symbols-outlined text-xs">calendar_today</span>
                     Last 30 Days
                 </div>
-<div className="bg-surface-container-high px-4 py-2 rounded-xl flex items-center gap-2 text-sm font-label text-primary">
+<div onClick={() => navigate('/results')} className="bg-surface-container-high px-4 py-2 rounded-xl flex items-center gap-2 text-sm font-label text-primary cursor-pointer hover:bg-surface-container-highest transition-colors">
 <span className="material-symbols-outlined text-xs">download</span>
                     Export Report
                 </div>
@@ -97,19 +102,18 @@ export default function AnalyticsDashboard() {
 <div className="relative z-10 text-center">
 <p className="font-label text-sm uppercase tracking-widest text-primary mb-2">Composite Analysis</p>
 <div className="relative w-72 h-72 mx-auto flex items-center justify-center">
-{/* SVG Progress Circle */}
 <svg className="w-full h-full -rotate-90">
 <circle className="text-surface-container-lowest" cx="144" cy="144" fill="transparent" r="130" stroke="currentColor" strokeWidth="12"></circle>
-<circle cx="144" cy="144" fill="transparent" r="130" stroke="url(#gradient)" stroke-dasharray="816" stroke-dashoffset="228" strokeLinecap="round" strokeWidth="16"></circle>
+<circle cx="144" cy="144" fill="transparent" r="130" stroke="url(#gradient)" strokeDasharray="816" strokeDashoffset={816 - (816 * score / 100)} strokeLinecap="round" strokeWidth="16"></circle>
 <defs>
-<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
 <stop offset="0%" style={{stopColor: '#5d21df'}}></stop>
 <stop offset="100%" style={{stopColor: '#00affe'}}></stop>
-</lineargradient>
+</linearGradient>
 </defs>
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center">
-<span className="font-headline font-black text-8xl tracking-tighter">72</span>
+<span className="font-headline font-black text-8xl tracking-tighter">{score}</span>
 <span className="text-on-surface-variant font-medium">Your Score</span>
 </div>
 </div>
@@ -298,9 +302,10 @@ export default function AnalyticsDashboard() {
 <span className="text-xs font-label opacity-40">codemind-analyzer --verbose</span>
 </div>
 <div className="p-8 font-mono text-sm leading-relaxed text-secondary/80">
-<p><span className="text-primary-fixed">info:</span> Analyzing session logs for user "dev_architect_01"</p>
-<p><span className="text-primary-fixed">info:</span> Heavy dependency detected in <span className="text-on-surface">/src/components/layout/</span></p>
-<p><span className="text-primary-fixed">warn:</span> Critical skill gap identified: <span className="text-error">Tailwind Arbitrary Value Management</span></p>
+<p><span className="text-primary-fixed">info:</span> Analyzing session logs for user "{userState.name || 'dev_architect_01'}"</p>
+<p><span className="text-primary-fixed">info:</span> Copy-paste attempts: <span className="text-white">{metrics.pasteCount}</span>, Context Switches (Blur): <span className="text-white">{metrics.blurCount}</span></p>
+<p><span className="text-primary-fixed">info:</span> Total Keystrokes: <span className="text-white">{metrics.keyStrokes}</span></p>
+<p><span className="text-primary-fixed">warn:</span> Critical skill gap identified: <span className="text-error">{metrics.pasteCount > 0 ? "High Clipboard Reliance" : "Slow Code Navigation"}</span></p>
 <p className="mt-4"><span className="text-on-surface">Recommendation:</span> Engage in "Dark Mode Implementation" without AI autocomplete to reinforce memory of color tokens and layout constraints. Current dependency is at 94% for this specific module.</p>
 <p className="mt-4 animate-pulse">_</p>
 </div>
