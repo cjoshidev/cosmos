@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Recovery Plan | CodeMind</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(31, 31, 36, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#343439",
+                        "secondary-container": "#00affe",
+                        "on-tertiary-fixed-variant": "#5e289b",
+                        "on-tertiary-fixed": "#2a0053",
+                        "on-surface": "#e3e2e7",
+                        "surface-container-lowest": "#0d0e12",
+                        "on-primary-fixed-variant": "#4f00d0",
+                        "error": "#ffb4ab",
+                        "on-background": "#e3e2e7",
+                        "tertiary-container": "#6c37a9",
+                        "surface": "#121317",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e3e2e7",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#948da2",
+                        "surface-container": "#1f1f24",
+                        "background": "#121317",
+                        "on-tertiary": "#460283",
+                        "primary-fixed-dim": "#cdbdff",
+                        "on-secondary-fixed-variant": "#004b70",
+                        "surface-dim": "#121317",
+                        "on-primary-fixed": "#20005f",
+                        "tertiary-fixed-dim": "#dab9ff",
+                        "tertiary-fixed": "#eedbff",
+                        "surface-container-high": "#292a2e",
+                        "primary-container": "#5d21df",
+                        "primary-fixed": "#e8deff",
+                        "secondary-fixed": "#cae6ff",
+                        "primary": "#cdbdff",
+                        "outline-variant": "#494456",
+                        "tertiary": "#dab9ff",
+                        "secondary-fixed-dim": "#8dcdff",
+                        "on-secondary-fixed": "#001e30",
+                        "on-secondary-container": "#003f5f",
+                        "surface-bright": "#38393d",
+                        "secondary": "#8dcdff",
+                        "on-primary-container": "#cebfff",
+                        "on-tertiary-container": "#dbbbff",
+                        "on-surface-variant": "#cbc3d9",
+                        "inverse-on-surface": "#2f3035",
+                        "on-secondary": "#00344f",
+                        "surface-container-highest": "#343439",
+                        "surface-container-low": "#1a1b20",
+                        "surface-tint": "#cdbdff",
+                        "on-primary": "#370096",
+                        "inverse-primary": "#6833ea",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#121317] dark:bg-[#121317] bg-[#1a1b20] h-16">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-white font-['Space_Grotesk'] tracking-tight">CodeMind</div>
+<nav class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight">
+<a class="text-[#cbc3d9] hover:text-white transition-colors" href="#">Dashboard</a>
+<a class="text-white border-b-2 border-[#6200EE] pb-1" href="#">Training</a>
+<a class="text-[#cbc3d9] hover:text-white transition-colors" href="#">Analytics</a>
+<a class="text-[#cbc3d9] hover:text-white transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#cbc3d9] hover:text-[#cdbdff] transition-all scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined text-[#cbc3d9] hover:text-[#cdbdff] transition-all scale-95 duration-200">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User profile" data-alt="close-up portrait of a tech professional with soft blue terminal lighting reflecting on their face, professional and focused aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyAgrcgfRQxZORJ40YFJ4k51dsOk3gP5tlFaQJCcnVgEg4BYG64kjTxI_lWwi8JjHdTUeixjLZOWXyyIrBwd8rv4rkct_H9ZJGHoOLEkZPWsWUJORsQ1jWX6fzvfzKv5MN7hogrmPKDAVFznYacpuQJ5mQ9VVPjKqcME9LF4te1Swm7yAa3FZf00cY7yI7h2_tLt23dN-wxhzqqMJQ8SVoGicAml72CvR7M3_-9MaT3-IGxh1ti4UKd0q_HWGSVA0dbG_lw0SOuw"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)] w-full max-w-screen-2xl mx-auto">
+<!-- SideNavBar -->
+<aside class="h-[calc(100vh-64px)] w-64 sticky top-16 hidden md:flex flex-col p-4 gap-2 bg-[#121317] border-r border-[#494456]/20 shadow-[40px_0_40px_rgba(104,33,223,0.06)] font-['Manrope'] antialiased">
+<div class="mb-6 px-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div>
+<div class="text-sm font-bold text-white leading-tight">Senior Dev Track</div>
+<div class="text-xs text-on-surface-variant">84% Progress</div>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined">map</span> Roadmap
+                </a>
+<a class="bg-[#292a2e] text-white font-semibold rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined">bolt</span> Daily Drill
+                </a>
+<a class="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined">calendar_view_week</span> Weekly Sprints
+                </a>
+<a class="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined">menu_book</span> Knowledge Base
+                </a>
+<a class="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span> Mentors
+                </a>
+</nav>
+<div class="mt-auto p-4">
+<button class="w-full py-3 bg-gradient-to-r from-primary-container to-secondary-container text-white font-bold rounded-xl shadow-lg shadow-primary-container/20 active:scale-95 transition-transform">
+                    Start Training
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-12 bg-surface-container-low overflow-y-auto no-scrollbar">
+<!-- Hero Header -->
+<section class="max-w-4xl mx-auto mb-16 relative">
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-primary-container/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10">
+<h1 class="text-5xl md:text-6xl font-headline font-bold text-white tracking-tighter mb-4">
+                        Your Recovery Plan
+                    </h1>
+<p class="text-xl text-on-surface-variant font-medium tracking-wide">
+                        Break the cycle. <span class="text-secondary">Reclaim your logic.</span>
+</p>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-6xl mx-auto">
+<!-- Progress Tracker (Large Card) -->
+<div class="md:col-span-8 glass-card border border-outline-variant/10 rounded-full p-8 flex flex-col justify-center items-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative w-64 h-64 md:w-80 md:h-80 mb-8">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="50%" cy="50%" fill="transparent" r="45%" stroke="currentColor" stroke-width="12"></circle>
+<circle cx="50%" cy="50%" fill="transparent" r="45%" stroke="url(#gradient)" stroke-dasharray="283" stroke-dashoffset="164" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#5d21df"></stop>
+<stop offset="100%" style="stop-color:#00affe"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-sm font-label uppercase tracking-[0.2em] text-on-surface-variant mb-1">Overall</span>
+<span class="text-6xl font-headline font-bold text-white leading-none">42%</span>
+<span class="text-sm font-label text-secondary mt-2">Logic Recovery</span>
+</div>
+</div>
+<div class="flex gap-8 w-full justify-center">
+<div class="text-center">
+<div class="text-xs font-label text-on-surface-variant uppercase mb-1">Current Streak</div>
+<div class="text-2xl font-headline font-bold text-white">12 Days</div>
+</div>
+<div class="w-px h-10 bg-outline-variant/20"></div>
+<div class="text-center">
+<div class="text-xs font-label text-on-surface-variant uppercase mb-1">Modules Passed</div>
+<div class="text-2xl font-headline font-bold text-white">08/19</div>
+</div>
+</div>
+</div>
+<!-- Contextual Terminal Image -->
+<div class="md:col-span-4 rounded-full overflow-hidden border border-outline-variant/20 relative group">
+<img alt="Code terminal" class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="high contrast macro shot of a code terminal window with violet and cyan syntax highlighting on a dark screen with bokeh lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnMQJmWkVqN2WfCYwZ2oVOqiznmDT-Y_ZizcVSdi99lz2FmoX_RMhqxIYPQ6OqJYe2_eTA5IJaCCI911PnuaXAlXnzKHKjisnigObXLPa-HzOtg5fZN_COadgX6vKtVd7bpPACL6rExb36B5ba-hi2BlAMDTQcVTiJsk1ZJue0FkjFvbpNwn8gmfW0OehCE9WJrZ9b-bTJzqp-hGbimq35e676Xxre_j4CVkr23I2fY54zO9-tGNyFF1-efs_GnlVP-Uynuz8u5A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<div class="inline-flex items-center px-2 py-1 bg-primary/20 border border-primary/30 rounded-lg mb-2">
+<span class="material-symbols-outlined text-[12px] mr-1 text-primary">terminal</span>
+<span class="text-[10px] font-label text-primary font-bold uppercase tracking-widest">Active Core</span>
+</div>
+<p class="text-sm text-on-surface leading-tight font-medium">Neural pathways restructuring...</p>
+</div>
+</div>
+<!-- Daily Exercises -->
+<div class="md:col-span-6 surface-container rounded-full p-8 border-t border-surface-bright/20">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-headline font-bold text-white">Daily Exercises</h3>
+<span class="text-xs font-label text-secondary bg-secondary/10 px-3 py-1 rounded-full">TODAY</span>
+</div>
+<div class="space-y-4">
+<label class="flex items-center gap-4 group cursor-pointer p-4 rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-6 h-6 border-2 border-outline-variant rounded-lg flex items-center justify-center group-hover:border-primary transition-colors">
+<input class="hidden peer" type="checkbox"/>
+<span class="material-symbols-outlined text-sm text-white opacity-0 peer-checked:opacity-100">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium group-hover:text-white transition-colors">Solve 2 problems without AI</span>
+<span class="text-xs text-on-surface-variant font-label">Algorithmic focus • 45 min</span>
+</div>
+</label>
+<label class="flex items-center gap-4 group cursor-pointer p-4 rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-6 h-6 border-2 border-primary bg-primary-container rounded-lg flex items-center justify-center">
+<input checked="" class="hidden peer" type="checkbox"/>
+<span class="material-symbols-outlined text-sm text-white peer-checked:opacity-100">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant line-through font-medium">15 min Syntax Recall Drill</span>
+<span class="text-xs text-on-surface-variant font-label">Completed • 09:30 AM</span>
+</div>
+</label>
+<label class="flex items-center gap-4 group cursor-pointer p-4 rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-6 h-6 border-2 border-outline-variant rounded-lg flex items-center justify-center group-hover:border-primary transition-colors">
+<input class="hidden peer" type="checkbox"/>
+<span class="material-symbols-outlined text-sm text-white opacity-0 peer-checked:opacity-100">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-medium group-hover:text-white transition-colors">Architecture Whiteboarding</span>
+<span class="text-xs text-on-surface-variant font-label">System Design • 30 min</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Weekly Goals -->
+<div class="md:col-span-6 surface-container rounded-full p-8 border-t border-surface-bright/20">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-headline font-bold text-white">Weekly Goals</h3>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Wk 04</span>
+</div>
+<div class="space-y-6">
+<div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3">
+<span class="text-on-surface font-medium">Debug 5 legacy modules</span>
+<span class="text-xs font-label text-white bg-primary-container px-2 py-0.5 rounded">2/5</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary w-[40%] h-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3">
+<span class="text-on-surface font-medium">Complete 3 'No-AI' Challenges</span>
+<span class="text-xs font-label text-on-surface-variant">0/3</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary w-[0%] h-full"></div>
+</div>
+</div>
+<button class="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl text-on-surface-variant hover:border-primary/50 hover:text-primary transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">add_circle</span>
+<span class="font-bold">Add Custom Goal</span>
+</button>
+</div>
+</div>
+</div>
+<div class="h-24 md:hidden"></div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-[#121317]/70 backdrop-blur-xl border-t border-[#494456]/20 z-50 rounded-t-xl shadow-2xl shadow-[#6200EE]/10">
+<a class="flex flex-col items-center justify-center text-[#cbc3d9] p-2 hover:text-white transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-['Inter'] uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white bg-[#5d21df] rounded-xl p-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-[10px] font-['Inter'] uppercase tracking-widest mt-1">Checklist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#cbc3d9] p-2 hover:text-white transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-[10px] font-['Inter'] uppercase tracking-widest mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#cbc3d9] p-2 hover:text-white transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-['Inter'] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
