@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export default function TestIntro() {
   const navigate = useNavigate();
@@ -13,12 +13,11 @@ export default function TestIntro() {
         CodeMind
       </div>
 <div className="hidden md:flex items-center space-x-8 font-headline">
-<a className="text-white border-b-2 border-[#6200EE] pb-1 font-medium transition-colors duration-200" href="#">Tests</a>
-<a className="text-[#cbc3d9] hover:text-white transition-colors duration-200" href="#">Analytics</a>
-<a className="text-[#cbc3d9] hover:text-white transition-colors duration-200" href="#">Documentation</a>
+<a className="text-white border-b-2 border-[#6200EE] pb-1 font-medium transition-colors duration-200 cursor-pointer" onClick={() => navigate('/test-intro')}>Tests</a>
+<a className="text-[#cbc3d9] hover:text-white transition-colors duration-200 cursor-pointer" onClick={() => navigate('/dashboard')}>Analytics</a>
 </div>
 <div className="flex items-center space-x-4">
-<button className="text-[#cbc3d9] hover:text-white transition-colors duration-200 font-headline text-sm font-bold">Sign Out</button>
+<button onClick={() => navigate('/')} className="text-[#cbc3d9] hover:text-white transition-colors duration-200 font-headline text-sm font-bold">Sign Out</button>
 <img alt="Developer Profile Avatar" className="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="close-up of a professional developer avatar with futuristic neon lighting highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9VxU-OvVjYdh4Cfq0fR8kxToiIVnGwdRemY7xPdLt968IS1xB8ijGw22g4cADTRMo_EX0xk0ict3NDmt9Qlo8n4fa0cCVoPkZJcsJXhZMr3hhEP45N-T1SeRKqkct9d9CetM6qMcXUt65s8vPWvC9XjLwwyq24g9C6VidsOerrTLI3T1pFHYOIQtljkFYxcob7u1k3U84LX_fqkrcoJ-Sg91ewAyROgY_iuswG6kdA4EGtPhwKVOkaKLy6CHJNWCZsmUeogTUUw"/>
 </div>
 </nav>

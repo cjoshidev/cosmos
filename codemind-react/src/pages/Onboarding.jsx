@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
+import { supabase } from '../lib/supabase';
 
 export default function Onboarding() {
   const navigate = useNavigate();
-  const { userState, updateState } = useAppContext();
+  const { userState, updateState, authUser } = useAppContext();
 
   // Local state for the wizard step
   const [currentStep, setCurrentStep] = useState(1);
@@ -19,6 +20,39 @@ export default function Onboarding() {
     ide: userState.ide || 'vscode',
     primaryGoal: userState.primaryGoal || 'personal_audit'
   });
+
+  // Check once authUser is resolved (after onAuthStateChange fires).
+  // If full_name is already set in the DB, the user has done onboarding — skip to dashboard.
+  useEffect(() => {
+    if (!authUser) return; // wait until session is confirmed
+
+    const checkExistingProfile = async () => {
+      const { data: profile } = await supabase
+        .from('users')
+        .select('full_name, experience_level, primary_language, ai_tools_used_daily, github_username, preferred_ide, primary_goal')
+        .eq('id', authUser.id)
+        .single();
+
+      if (profile?.full_name) {
+        // Already onboarded — go straight to dashboard
+        navigate('/dashboard', { replace: true });
+      } else if (profile) {
+        // Row exists but no name yet — pre-fill whatever is saved
+        setFormData(prev => ({
+          ...prev,
+          name: profile.full_name || prev.name,
+          experienceLevel: profile.experience_level || prev.experienceLevel,
+          primaryLanguage: profile.primary_language || prev.primaryLanguage,
+          aiToolsUsedDaily: profile.ai_tools_used_daily ?? prev.aiToolsUsedDaily,
+          githubUsername: profile.github_username || prev.githubUsername,
+          ide: profile.preferred_ide || prev.ide,
+          primaryGoal: profile.primary_goal || prev.primaryGoal,
+        }));
+      }
+    };
+
+    checkExistingProfile();
+  }, [authUser]); // re-run whenever auth resolves
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -41,8 +75,38 @@ export default function Onboarding() {
     }
   };
 
-  const handleFinalize = () => {
-    // Push local state back to global context
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  const handleFinalize = async () => {
+    setIsSaving(true);
+    setSaveError('');
+
+    // Get current auth user so we know the row ID
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (user) {
+      const { error } = await supabase.from('users').upsert({
+        id: user.id,
+        email: user.email,
+        full_name: formData.name,
+        experience_level: formData.experienceLevel,
+        primary_language: formData.primaryLanguage,
+        ai_tools_used_daily: formData.aiToolsUsedDaily,
+        github_username: formData.githubUsername,
+        preferred_ide: formData.ide,
+        primary_goal: formData.primaryGoal,
+      });
+
+      if (error) {
+        // Non-blocking: log the error but don't trap the user.
+        // This usually means the SQL schema hasn't been run yet.
+        console.warn('[CodeMind] Profile upsert failed (DB schema may not be set up yet):', error.message);
+        setSaveError(`Profile not saved to DB: ${error.message}. Continuing anyway…`);
+      }
+    }
+
+    // Push local state back to global context as well (for in-memory reads)
     updateState({
       name: formData.name,
       experienceLevel: formData.experienceLevel,
@@ -50,9 +114,10 @@ export default function Onboarding() {
       aiToolsUsedDaily: formData.aiToolsUsedDaily,
       githubUsername: formData.githubUsername,
       ide: formData.ide,
-      primaryGoal: formData.primaryGoal
+      primaryGoal: formData.primaryGoal,
     });
-    // Move to test introduction
+
+    setIsSaving(false);
     navigate('/test-intro');
   };
 
@@ -252,6 +317,13 @@ export default function Onboarding() {
               </p>
             </div>
 
+            {/* Save-error banner — shown when DB upsert fails */}
+            {saveError && (
+              <div className="mb-6 px-4 py-3 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 text-sm font-medium">
+                ⚠️ {saveError}
+              </div>
+            )}
+
             {/* Form Area */}
             <div className="min-h-[300px]">
                {currentStep === 1 && renderStep1()}
@@ -283,11 +355,18 @@ export default function Onboarding() {
               ) : (
                  <button 
                   onClick={handleFinalize}
-                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group" 
+                  disabled={isSaving}
+                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100" 
                   type="button"
                 >
-                  Finalize Profile
-                  <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">check_circle</span>
+                  {isSaving ? (
+                    <span className="material-symbols-outlined animate-spin">refresh</span>
+                  ) : (
+                    <>
+                      Finalize Profile
+                      <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">check_circle</span>
+                    </>
+                  )}
                 </button>
               )}
             </div>

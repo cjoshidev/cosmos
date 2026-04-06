@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export default function RecoveryPlan() {
   const navigate = useNavigate();
@@ -11,10 +11,9 @@ export default function RecoveryPlan() {
 <div className="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
 <div className="text-2xl font-bold tracking-tighter text-white font-['Space_Grotesk'] tracking-tight">CodeMind</div>
 <nav className="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight">
-<a className="text-[#cbc3d9] hover:text-white transition-colors" href="#">Dashboard</a>
-<a className="text-white border-b-2 border-[#6200EE] pb-1" href="#">Training</a>
-<a className="text-[#cbc3d9] hover:text-white transition-colors" href="#">Analytics</a>
-<a className="text-[#cbc3d9] hover:text-white transition-colors" href="#">Community</a>
+<a className="text-[#cbc3d9] hover:text-white transition-colors cursor-pointer" onClick={() => navigate('/dashboard')}>Dashboard</a>
+<a className="text-white border-b-2 border-[#6200EE] pb-1 cursor-pointer" onClick={() => navigate('/recovery')}>Training</a>
+<a className="text-[#cbc3d9] hover:text-white transition-colors cursor-pointer" onClick={() => navigate('/dashboard')}>Analytics</a>
 </nav>
 <div className="flex items-center gap-4">
 <button className="material-symbols-outlined text-[#cbc3d9] hover:text-[#cdbdff] transition-all scale-95 duration-200">notifications</button>
@@ -40,20 +39,20 @@ export default function RecoveryPlan() {
 </div>
 </div>
 <nav className="flex flex-col gap-1">
-<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300 cursor-pointer" onClick={() => navigate('/dashboard')}>
 <span className="material-symbols-outlined">map</span> Roadmap
                 </a>
-<a className="bg-[#292a2e] text-white font-semibold rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<a className="bg-[#292a2e] text-white font-semibold rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300 cursor-pointer" onClick={() => navigate('/recovery')}>
 <span className="material-symbols-outlined">bolt</span> Daily Drill
                 </a>
-<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300 cursor-pointer" onClick={() => navigate('/recovery')}>
 <span className="material-symbols-outlined">calendar_view_week</span> Weekly Sprints
                 </a>
-<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
+<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300 cursor-pointer" onClick={() => navigate('/methodology')}>
 <span className="material-symbols-outlined">menu_book</span> Knowledge Base
                 </a>
-<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300" href="#">
-<span className="material-symbols-outlined text-primary" style={{fontVariationSettings: '\'FILL\' 1'}}>psychology</span> Mentors
+<a className="text-[#cbc3d9] hover:bg-[#1f1f24] rounded-lg px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-300 cursor-pointer" onClick={() => navigate('/')}>
+<span className="material-symbols-outlined text-primary" style={{fontVariationSettings: "'FILL' 1"}}>home</span> Home
                 </a>
 </nav>
 <div className="mt-auto p-4">
@@ -84,12 +83,12 @@ export default function RecoveryPlan() {
 <div className="relative w-64 h-64 md:w-80 md:h-80 mb-8">
 <svg className="w-full h-full transform -rotate-90">
 <circle className="text-surface-container-highest" cx="50%" cy="50%" fill="transparent" r="45%" stroke="currentColor" strokeWidth="12"></circle>
-<circle cx="50%" cy="50%" fill="transparent" r="45%" stroke="url(#gradient)" stroke-dasharray="283" stroke-dashoffset="164" strokeLinecap="round" strokeWidth="12"></circle>
+<circle cx="50%" cy="50%" fill="transparent" r="45%" stroke="url(#recoveryGradient)" strokeDasharray="283" strokeDashoffset="164" strokeLinecap="round" strokeWidth="12"></circle>
 <defs>
-<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<linearGradient id="recoveryGradient" x1="0%" x2="100%" y1="0%" y2="0%">
 <stop offset="0%" style={{stopColor: '#5d21df'}}></stop>
 <stop offset="100%" style={{stopColor: '#00affe'}}></stop>
-</lineargradient>
+</linearGradient>
 </defs>
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">

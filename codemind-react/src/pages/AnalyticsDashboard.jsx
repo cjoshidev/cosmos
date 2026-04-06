@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 
 export default function AnalyticsDashboard() {
@@ -37,39 +37,39 @@ export default function AnalyticsDashboard() {
 <p className="text-xs text-on-surface-variant">V2.4.0-Stable</p>
 </div>
 <nav className="flex-1 space-y-1">
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer" onClick={() => navigate('/dashboard')}>
+<span className="material-symbols-outlined">dashboard</span>
 <span className="font-['Manrope'] text-sm font-medium">Overview</span>
 </a>
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="psychology">psychology</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer" onClick={() => navigate('/performance')}>
+<span className="material-symbols-outlined">psychology</span>
 <span className="font-['Manrope'] text-sm font-medium">Skill Matrix</span>
 </a>
-<a className="flex items-center gap-4 px-6 py-3 text-[#cdbdff] bg-gradient-to-r from-[#5d21df]/20 to-transparent border-l-4 border-[#5d21df] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="insights">insights</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cdbdff] bg-gradient-to-r from-[#5d21df]/20 to-transparent border-l-4 border-[#5d21df] transition-all cursor-pointer" onClick={() => navigate('/dashboard')}>
+<span className="material-symbols-outlined">insights</span>
 <span className="font-['Manrope'] text-sm font-medium">AI Insights</span>
 </a>
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="history">history</span>
-<span className="font-['Manrope'] text-sm font-medium">History</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer" onClick={() => navigate('/recovery')}>
+<span className="material-symbols-outlined">fitness_center</span>
+<span className="font-['Manrope'] text-sm font-medium">Recovery Plan</span>
 </a>
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="terminal">terminal</span>
-<span className="font-['Manrope'] text-sm font-medium">Repository</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer" onClick={() => navigate('/results')}>
+<span className="material-symbols-outlined">share</span>
+<span className="font-['Manrope'] text-sm font-medium">Share Results</span>
 </a>
 </nav>
 <div className="px-6 mb-8">
-<button className="w-full py-3 bg-gradient-to-r from-primary-container to-secondary-container text-white font-bold rounded-xl scale-95 active:scale-90 transition-transform duration-200 shadow-[0_0_15px_rgba(93,33,223,0.3)]">
+<button onClick={() => navigate('/onboarding')} className="w-full py-3 bg-gradient-to-r from-primary-container to-secondary-container text-white font-bold rounded-xl scale-95 active:scale-90 transition-transform duration-200 shadow-[0_0_15px_rgba(93,33,223,0.3)]">
                 New Assessment
             </button>
 </div>
 <div className="mt-auto border-t border-outline-variant/20 pt-4">
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer">
+<span className="material-symbols-outlined">help_outline</span>
 <span className="font-['Manrope'] text-sm font-medium">Support</span>
 </a>
-<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all" href="#">
-<span className="material-symbols-outlined" data-icon="logout">logout</span>
+<a className="flex items-center gap-4 px-6 py-3 text-[#cbc3d9] hover:bg-[#292a2e] transition-all cursor-pointer" onClick={() => navigate('/')}>
+<span className="material-symbols-outlined">logout</span>
 <span className="font-['Manrope'] text-sm font-medium">Sign Out</span>
 </a>
 </div>
