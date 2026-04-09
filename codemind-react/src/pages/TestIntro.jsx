@@ -1,22 +1,74 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
+import { supabase } from '../lib/supabase';
 
 export default function TestIntro() {
   const navigate = useNavigate();
-  const { signOut } = useAppContext();
+  const { signOut, authUser } = useAppContext();
+  const [isStarting, setIsStarting] = useState(false);
 
   const handleSignOut = async () => {
     if (signOut) await signOut();
     navigate('/');
   };
+
+  const handleBeginTest = async () => {
+    if (!authUser) {
+      alert("You must be logged in to start.");
+      return;
+    }
+    
+    setIsStarting(true);
+    try {
+      // 1. Fetch an assessment. Let's just grab the first one for MVP.
+      const { data: assessments, error: fetchError } = await supabase
+        .from('assessments')
+        .select('*')
+        .limit(1);
+
+      if (fetchError || !assessments || assessments.length === 0) {
+        throw new Error("Could not load assessment data. Make sure judgements are seeded in DB.");
+      }
+      
+      const assessment = assessments[0];
+
+      // 2. Create a session for this assessment
+      const { data: sessionData, error: sessionError } = await supabase
+        .from('sessions')
+        .insert({
+          user_id: authUser.id,
+          assessment_id: assessment.id,
+          status: 'in_progress'
+        })
+        .select()
+        .single();
+        
+      if (sessionError) throw sessionError;
+
+      // 3. Navigate to AssessmentEditor with data
+      navigate('/assessment', { 
+        state: { 
+          session: sessionData,
+          assessment: assessment
+        } 
+      });
+      
+    } catch (err) {
+      console.error(err);
+      alert(err.message || 'Failed to start test.');
+    } finally {
+      setIsStarting(false);
+    }
+  };
+
   return (
     <div className="w-full flex-grow">
 
       {/* Shared Component: TopAppBar */}
       <header className="w-full top-0 sticky z-50 bg-[#121317]">
         <nav className="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
-          <div className="text-2xl font-bold tracking-tighter text-white font-headline">
+          <div className="text-2xl font-bold tracking-tighter text-white font-headline cursor-pointer" onClick={() => navigate('/dashboard')}>
             CodeMind
           </div>
           <div className="flex items-center space-x-4">
@@ -30,10 +82,6 @@ export default function TestIntro() {
         <div className="max-w-screen-xl mx-auto px-8 relative z-10">
           {/* Hero Section */}
           <div className="mb-16">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/20 mb-6">
-              <span className="material-symbols-outlined text-primary text-sm" style={{ fontVariationSettings: '\'FILL\' 1' }}>terminal</span>
-              <span className="text-xs font-label font-semibold tracking-wider uppercase text-primary">System Assessment v2.4</span>
-            </div>
             <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-tighter text-white mb-6">
               AI Dependency <span className="gradient-text">Test</span>
             </h1>
@@ -146,15 +194,19 @@ export default function TestIntro() {
                 <div>
                   <h4 className="text-lg font-headline font-bold text-white mb-2 uppercase tracking-tight">Standard Integrity Protocol</h4>
                   <p className="text-on-surface-variant font-body">
-                    No external help allowed. This includes Copilot, ChatGPT, StackOverflow, or external documentation. Browser focus is tracked; switching tabs will invalidate the session.
+                    No external help allowed. This includes Copilot, ChatGPT, or external documentation. Browser focus is tracked; switching tabs will invalidate the session.
                   </p>
                 </div>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-              <button onClick={() => navigate('/assessment')} className="px-12 py-5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-headline font-bold shadow-[0_8px_30px_rgb(93,33,223,0.3)] hover:shadow-[0_8px_40px_rgb(93,33,223,0.5)] transition-all active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-3">
-                <span>Begin Test</span>
-                <span className="material-symbols-outlined text-lg">arrow_forward</span>
+              <button 
+                onClick={handleBeginTest} 
+                disabled={isStarting}
+                className="px-12 py-5 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-white font-headline font-bold shadow-[0_8px_30px_rgb(93,33,223,0.3)] hover:shadow-[0_8px_40px_rgb(93,33,223,0.5)] transition-all active:scale-95 w-full sm:w-auto flex items-center justify-center space-x-3 disabled:opacity-50"
+              >
+                <span>{isStarting ? 'Loading...' : 'Begin Test'}</span>
+                { !isStarting && <span className="material-symbols-outlined text-lg">arrow_forward</span> }
               </button>
             </div>
           </div>
@@ -165,7 +217,7 @@ export default function TestIntro() {
         <div className="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full max-w-screen-2xl mx-auto font-['Manrope'] text-sm">
           <div className="mb-6 md:mb-0">
             <div className="text-lg font-bold text-white mb-2">CodeMind AI</div>
-            <div className="text-[#cbc3d9]">© 2024 CodeMind AI. Built for the Neon Architect.</div>
+            <div className="text-[#cbc3d9]">© 2026 CodeMind AI.</div>
           </div>
           <div className="flex flex-wrap justify-center gap-8 text-[#cbc3d9]">
             <a className="hover:text-white transition-colors" href="#">Privacy Policy</a>

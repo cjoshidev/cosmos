@@ -50,9 +50,6 @@ export default function LandingPage() {
                 <section className="relative px-8 pt-20 pb-32 max-w-7xl mx-auto flex flex-col items-start min-h-[819px] justify-center">
                     <div className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
                     <div className="absolute top-40 -left-20 w-[400px] h-[400px] bg-secondary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
-                    <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest uppercase bg-surface-container-high text-primary-fixed-dim rounded-full font-label border border-outline-variant/20">
-                        Technical Autonomy Protocol
-                    </span>
                     <h1 className="text-6xl md:text-8xl font-bold font-headline text-on-surface leading-[1.05] tracking-tighter mb-8 max-w-4xl">
                         How much has AI taken over your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">coding brain?</span>
                     </h1>
@@ -205,7 +202,7 @@ export default function LandingPage() {
                         </div>
                     </div>
                 </section>
-                {/* How it Works: 3-step numbered flow */}
+                {/* How it Works: 3-step numbered flow
                 <section className="py-32 bg-surface">
                     <div className="max-w-7xl mx-auto px-8">
                         <h2 className="text-4xl font-bold font-headline mb-20 text-center">The Autonomy Protocol</h2>
@@ -233,7 +230,7 @@ export default function LandingPage() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
                 {/* Outcomes: The Engineer's Advantage */}
                 <section className="py-32 bg-surface-container-low border-y border-outline-variant/10">
                     <div className="max-w-7xl mx-auto px-8">
@@ -272,7 +269,7 @@ export default function LandingPage() {
                     <div className="max-w-4xl mx-auto px-8 text-center relative z-10">
                         <h2 className="text-5xl md:text-7xl font-bold font-headline mb-8 leading-tight">Ready to find out <br />where you stand?</h2>
                         <p className="text-xl text-on-surface-variant mb-12 max-w-xl mx-auto">
-                            Join 45,000+ senior engineers who have audited their autonomy. The diagnostic takes 15 minutes. The edge lasts a lifetime.
+                            Join engineers who have audited their autonomy. The diagnostic takes 15 minutes. The edge lasts a lifetime.
                         </p>
                         <button
                             className="px-12 py-6 bg-on-surface text-surface font-black text-xl rounded-xl hover:scale-105 transition-all shadow-[0_20px_50px_rgba(255,255,255,0.1)]"
@@ -288,14 +285,11 @@ export default function LandingPage() {
                 <div className="flex flex-col md:flex-row justify-between items-center px-12 py-16 max-w-7xl mx-auto gap-8">
                     <div className="flex flex-col items-center md:items-start gap-4">
                         <div className="text-lg font-bold text-slate-50 font-headline">CodeMind AI</div>
-                        <p className="text-slate-500 font-['Manrope'] text-sm">© 2024 CodeMind AI. Built for the neon architect.</p>
+                        <p className="text-slate-500 font-['Manrope'] text-sm">© 2026 CodeMind AI.</p>
                     </div>
                     <div className="flex flex-wrap justify-center gap-8 font-['Manrope'] text-sm">
-                        <a className="text-slate-500 hover:text-[#cdbdff] transition-colors" href="#">Documentation</a>
-                        <a className="text-slate-500 hover:text-[#cdbdff] transition-colors" href="#">API Reference</a>
                         <a className="text-slate-500 hover:text-[#cdbdff] transition-colors" href="#">Privacy Policy</a>
                         <a className="text-slate-500 hover:text-[#cdbdff] transition-colors" href="#">Terms of Service</a>
-                        <a className="text-slate-500 hover:text-[#cdbdff] transition-colors" href="#">Security</a>
                     </div>
                 </div>
             </footer>

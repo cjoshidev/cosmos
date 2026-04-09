@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTelemetry } from '../hooks/useTelemetry';
 import { evaluateCode } from '../utils/evaluator';
 import { useAppContext } from '../context/AppContext';
+import { supabase } from '../lib/supabase';
 
 export default function AssessmentEditor() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { session, assessment } = location.state || {};
   const { userState, updateState } = useAppContext();
   const telemetry = useTelemetry();
 
-  const [code, setCode] = useState(`import numpy as np\nfrom collections import deque\n\nclass LabyrinthWeaver:\n    def __init__(self, dimensions, seed):\n        self.dim = dimensions\n        self.rng = np.random.default_rng(hash(seed))\n        self.grid = np.zeros(dimensions, dtype=np.uint8)\n\n    def generate(self):\n        # Start weaving the 3D structure\n        visited = set()\n        start_node = (0, 0, 0)\n        # TODO: Implement Prim's algorithm for 3D sparse matrix\n        pass\n\n    def verify_non_euclidean(self):\n        return True\n\n# Main execution entry\nsolver = LabyrinthWeaver([10, 10, 5], "NEON_ARCHITECT")\nresult = solver.generate()`);
+  const [code, setCode] = useState(assessment?.starter_code || '// No started code linked');
   const [consoleOutput, setConsoleOutput] = useState([]);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [warningMsg, setWarningMsg] = useState(null);
@@ -23,7 +26,8 @@ export default function AssessmentEditor() {
     return () => window.removeEventListener('telemetry_warning', onWarning);
   }, []);
 
-  const handleRunCode = async () => {
+  const handleRunCode = async (isSubmit = false) => {
+    if (!assessment) return;
     setIsEvaluating(true);
     setConsoleOutput([]);
 
@@ -31,9 +35,56 @@ export default function AssessmentEditor() {
       setConsoleOutput(prev => [...prev, msg]);
     }
 
-    const results = await evaluateCode(code, userState.metrics, onLog);
-    updateState({ assessmentScore: results.finalScore });
-    setIsEvaluating(false);
+    onLog(isSubmit ? 'Initiating final submission...' : 'Running tests...');
+
+    try {
+      // Evaluate uses the updated evaluateCode that supports real Judge0
+      const results = await evaluateCode(code, assessment.test_cases || [], userState.metrics, onLog);
+      
+      if (isSubmit) {
+        onLog('Saving results to database...');
+        
+        if (session) {
+          // 1. Flush telemetry
+          await supabase.from('telemetry_events').insert([
+            { session_id: session.id, event_type: 'blur_count', value: userState.metrics.blurCount },
+            { session_id: session.id, event_type: 'paste_count', value: userState.metrics.pasteCount }
+          ]);
+
+          // 2. Update session to submitted
+          await supabase.from('sessions').update({
+            status: 'submitted',
+            submitted_code: code,
+            submitted_at: new Date().toISOString()
+          }).eq('id', session.id);
+
+          // 3. Create Score record
+          const { error: scoreError } = await supabase.from('scores').insert({
+            session_id: session.id,
+            user_id: session.user_id,
+            raw_score: results.rawScore,
+            autonomy_score: results.autonomyScore,
+            blur_penalty: results.blurPenalty,
+            paste_penalty: results.pastePenalty,
+            breakdown: results.breakdown
+          });
+          
+          if (scoreError) throw scoreError;
+        }
+
+        updateState({ assessmentScore: results.autonomyScore });
+        onLog('Submission successful! Redirecting...');
+        setTimeout(() => {
+          navigate('/dashboard'); // Go to dashboard after
+        }, 1500);
+      } else {
+        onLog(`Run completed. Raw score: ${results.rawScore}%`);
+      }
+    } catch (err) {
+       onLog(`<span class="text-error">Error during evaluation: ${err.message}</span>`);
+    } finally {
+      if (!isSubmit) setIsEvaluating(false);
+    }
   };
 
   return (
@@ -49,8 +100,8 @@ export default function AssessmentEditor() {
             <span className="material-symbols-outlined text-primary text-lg" data-icon="timer">timer</span>
             <span className="font-label text-sm font-medium tracking-tight">42:15</span>
           </div>
-          <button onClick={handleRunCode} disabled={isEvaluating} className="px-5 py-2 text-sm font-bold font-headline bg-surface-container-highest text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-bright">{isEvaluating ? 'Running...' : 'Run Code'}</button>
-          <button onClick={() => navigate('/debugging')} className="px-6 py-2 text-sm font-bold font-headline bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl active:scale-95 transition-transform">Submit</button>
+          <button onClick={() => handleRunCode(false)} disabled={isEvaluating} className="px-5 py-2 text-sm font-bold font-headline bg-surface-container-highest text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-bright">{isEvaluating ? 'Running...' : 'Run Code'}</button>
+          <button onClick={() => handleRunCode(true)} disabled={isEvaluating} className="px-6 py-2 text-sm font-bold font-headline bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl active:scale-95 transition-transform">Submit</button>
         </div>
       </header>
       {/* SideNavBar */}
@@ -100,37 +151,30 @@ export default function AssessmentEditor() {
           </div>
           <div className="flex-1 overflow-y-auto p-8 prose prose-invert max-w-none">
             <div className="flex items-center gap-2 mb-4">
-              <span className="bg-secondary-container/20 text-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">Hard</span>
-              <span className="text-on-surface-variant text-xs">Problem ID: 4092-A</span>
+              <span className="bg-secondary-container/20 text-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">{assessment?.difficulty || 'Medium'}</span>
+              <span className="text-on-surface-variant text-xs">Challenge Type: {assessment?.challenge_type || 'Unknown'}</span>
             </div>
-            <h2 className="text-3xl font-headline font-bold mb-6 tracking-tight text-on-surface">Recursive Labyrinth Weaver</h2>
-            <p className="text-on-surface-variant leading-relaxed mb-6 font-body">
-              Design an algorithm that generates a perfectly solvable, 3D non-Euclidean maze structure using a modified Prim's algorithm. The output must be represented as a sparse matrix where each cell <span className="font-mono text-primary bg-surface-container px-1 rounded">C(x,y,z)</span> contains a 6-bit bitmask representing potential passage openings.
+            <h2 className="text-3xl font-headline font-bold mb-6 tracking-tight text-on-surface">{assessment?.title || 'Unknown Problem'}</h2>
+            <p className="text-on-surface-variant leading-relaxed mb-6 font-body whitespace-pre-wrap">
+              {assessment?.instructions || assessment?.description || 'No instructions provided.'}
             </p>
-            <div className="bg-surface-container p-4 rounded-xl border-l-4 border-primary mb-6">
-              <p className="text-sm font-body italic text-on-surface">"The architect does not just build walls; they define the void between them."</p>
-            </div>
-            <h4 className="text-lg font-headline font-bold mb-3 text-on-surface">Requirements</h4>
-            <ul className="space-y-2 text-on-surface-variant list-disc pl-5 mb-6">
-              <li>Temporal complexity must not exceed O(V log E).</li>
-              <li>Memory footprint should be optimized for large-scale matrices (10^6+ nodes).</li>
-              <li>Zero-cycles guarantee: The graph must remain a tree at all times.</li>
-            </ul>
             <div className="mt-8">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-headline font-bold text-on-surface">Example Cases</h4>
-                <span className="text-xs font-label text-primary-fixed-dim">Sample 1/3</span>
+                <h4 className="text-lg font-headline font-bold text-on-surface">Test Cases</h4>
+                <span className="text-xs font-label text-primary-fixed-dim">{assessment?.test_cases?.length || 0} Cases</span>
               </div>
-              <div className="bg-surface-container-lowest rounded-xl p-6 font-mono text-xs border border-outline-variant/10 shadow-inner">
-                <div className="mb-4">
-                  <div className="text-on-surface-variant mb-1 uppercase text-[10px] tracking-widest">Input:</div>
-                  <div className="text-secondary">dimensions: [10, 10, 5], seed: "NEON_ARCHITECT"</div>
+              {assessment?.test_cases?.map((tc, idx) => (
+                <div key={idx} className="bg-surface-container-lowest rounded-xl p-6 font-mono text-xs border border-outline-variant/10 shadow-inner mb-4">
+                  <div className="mb-4">
+                    <div className="text-on-surface-variant mb-1 uppercase text-[10px] tracking-widest">Input:</div>
+                    <div className="text-secondary">{tc.input}</div>
+                  </div>
+                  <div>
+                    <div className="text-on-surface-variant mb-1 uppercase text-[10px] tracking-widest">Expected Output:</div>
+                    <div className="text-tertiary">{tc.expected_output}</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-on-surface-variant mb-1 uppercase text-[10px] tracking-widest">Output:</div>
-                  <div className="text-tertiary">Matrix[10][10][5] -&gt; Checksum: 0x8F2A</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>

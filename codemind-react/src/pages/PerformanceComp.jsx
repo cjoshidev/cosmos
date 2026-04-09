@@ -280,7 +280,7 @@ export default function PerformanceComp() {
         <div className="flex flex-col md:flex-row justify-between items-center px-12 max-w-screen-2xl mx-auto">
           <div className="flex flex-col items-center md:items-start gap-2 mb-8 md:mb-0">
             <div className="text-lg font-bold text-white font-headline">CodeMind AI</div>
-            <p className="text-[#cbc3d9] text-sm font-body">© 2024 CodeMind AI. Built for the neon architect.</p>
+            <p className="text-[#cbc3d9] text-sm font-body">© 2026 CodeMind AI</p>
           </div>
           <div className="flex gap-8">
             <a className="text-[#cbc3d9] hover:text-[#6200EE] transition-colors text-sm font-body" href="#">Documentation</a>

@@ -41,20 +41,20 @@ export default function Methodology() {
 
   return (
     <div className="w-full min-h-screen bg-surface flex flex-col items-center overflow-x-hidden">
-      
+
       {/* Top Navbar */}
       <header className="w-full top-0 sticky z-50 bg-[#121317]/80 backdrop-blur-xl border-b border-outline-variant/10">
         <nav className="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
-          <div 
+          <div
             className="text-2xl font-bold tracking-tighter text-white font-headline cursor-pointer hover:opacity-80 transition-opacity flex items-center gap-2"
             onClick={() => navigate('/')}
           >
-            <span className="material-symbols-outlined text-primary text-2xl" style={{fontVariationSettings: "'FILL' 1"}}>psychology</span>
+            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychology</span>
             CodeMind
           </div>
           <div className="flex items-center space-x-4">
-            <button 
-              onClick={() => navigate('/onboarding')} 
+            <button
+              onClick={() => navigate('/onboarding')}
               className="px-6 py-2 bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl font-semibold hover:shadow-[0_0_20px_rgba(93,33,223,0.3)] transition-all text-sm active:scale-95"
             >
               Start Full Audit
@@ -81,7 +81,7 @@ export default function Methodology() {
         {/* Visual Flow Diagram */}
         <section className="relative w-full py-16">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center relative gap-8 lg:gap-0 z-10">
-            
+
             {/* Desktop Connective Line */}
             <div className="hidden lg:block absolute top-[100px] left-10 right-10 h-1 bg-surface-container-high z-0">
               <div className="h-full w-full bg-gradient-to-r from-primary via-secondary to-primary opacity-50"></div>
@@ -89,7 +89,7 @@ export default function Methodology() {
 
             {/* Mobile Connective Line */}
             <div className="lg:hidden absolute top-10 bottom-10 left-[52px] w-1 bg-surface-container-high z-0">
-               <div className="w-full h-full bg-gradient-to-b from-primary via-secondary to-primary opacity-50"></div>
+              <div className="w-full h-full bg-gradient-to-b from-primary via-secondary to-primary opacity-50"></div>
             </div>
 
             {steps.map((step, index) => (
@@ -121,29 +121,29 @@ export default function Methodology() {
         {/* Deep Dive Bento Boxes */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
           <div className="bg-surface-container p-8 md:p-12 rounded-[2rem] border border-outline-variant/5 hover:border-primary/20 transition-all group relative overflow-hidden">
-             <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
-               <span className="material-symbols-outlined text-[150px]">data_object</span>
-             </div>
-             <h3 className="text-2xl font-headline font-bold text-white mb-4">Precision Telemetry</h3>
-             <p className="text-on-surface-variant leading-relaxed">
-               Our browser isolation doesn't just watch your code output. It captures micro-hesitations, context switching frequencies (blur events), and clipboard dependencies (paste density). We mathematically determine if you are recalling architecture from memory or from a separate screen.
-             </p>
+            <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
+              <span className="material-symbols-outlined text-[150px]">data_object</span>
+            </div>
+            <h3 className="text-2xl font-headline font-bold text-white mb-4">Precision Telemetry</h3>
+            <p className="text-on-surface-variant leading-relaxed">
+              Our browser isolation doesn't just watch your code output. It captures micro-hesitations, context switching frequencies (blur events), and clipboard dependencies (paste density). We mathematically determine if you are recalling architecture from memory or from a separate screen.
+            </p>
           </div>
 
           <div className="bg-surface-container p-8 md:p-12 rounded-[2rem] border border-outline-variant/5 hover:border-secondary/20 transition-all group relative overflow-hidden">
-             <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
-               <span className="material-symbols-outlined text-[150px]">hub</span>
-             </div>
-             <h3 className="text-2xl font-headline font-bold text-white mb-4">Algorithmic Scoring</h3>
-             <p className="text-on-surface-variant leading-relaxed">
-               Code completion speed is meaningless without structural safety. Your code is evaluated for zero-cycle guarantees, memory footprint, and locking mechanisms alongside pure speed. The final <strong className="text-secondary font-semibold">Dependency Score</strong> is a composite reflection of your total engineering sovereignty.
-             </p>
+            <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
+              <span className="material-symbols-outlined text-[150px]">hub</span>
+            </div>
+            <h3 className="text-2xl font-headline font-bold text-white mb-4">Algorithmic Scoring</h3>
+            <p className="text-on-surface-variant leading-relaxed">
+              Code completion speed is meaningless without structural safety. Your code is evaluated for zero-cycle guarantees, memory footprint, and locking mechanisms alongside pure speed. The final <strong className="text-secondary font-semibold">Dependency Score</strong> is a composite reflection of your total engineering sovereignty.
+            </p>
           </div>
         </section>
 
         {/* CTA */}
         <div className="text-center mt-12 mb-20">
-          <button 
+          <button
             onClick={() => navigate('/onboarding')}
             className="px-14 py-6 rounded-2xl bg-on-surface text-surface font-headline font-black hover:scale-105 active:scale-95 transition-all text-xl shadow-[0_20px_50px_rgba(255,255,255,0.1)] inline-flex items-center gap-3"
           >
@@ -152,17 +152,12 @@ export default function Methodology() {
           </button>
         </div>
       </main>
-      
+
       {/* Footer */}
       <footer className="w-full bg-[#121317] border-t border-outline-variant/10 py-12 mt-auto">
         <div className="max-w-screen-2xl mx-auto px-12 md:flex justify-between items-center text-on-surface-variant text-sm font-label">
           <div className="uppercase tracking-widest opacity-60 mb-4 md:mb-0">
-            © 2024 CodeMind AI. Precision diagnostics for modern engineers.
-          </div>
-          <div className="flex gap-8 opacity-80">
-            <a href="#" className="hover:text-primary transition-colors">Documentation</a>
-            <a href="#" className="hover:text-primary transition-colors">Privacy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms</a>
+            © 2026 CodeMind AI. Precision diagnostics for modern engineers.
           </div>
         </div>
       </footer>

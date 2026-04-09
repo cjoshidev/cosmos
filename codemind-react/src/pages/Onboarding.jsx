@@ -139,10 +139,10 @@ export default function Onboarding() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="space-y-2">
         <label className="font-label text-sm font-medium text-on-surface-variant ml-1" htmlFor="name">Full Name</label>
-        <input 
+        <input
           value={formData.name}
           onChange={(e) => handleInputChange('name', e.target.value)}
-          className="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary/50 rounded-xl px-4 py-3.5 text-on-surface placeholder:text-outline transition-all outline-none" 
+          className="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary/50 rounded-xl px-4 py-3.5 text-on-surface placeholder:text-outline transition-all outline-none"
           id="name" placeholder="John Doe" type="text"
         />
       </div>
@@ -150,7 +150,7 @@ export default function Onboarding() {
       <div className="space-y-2">
         <label className="font-label text-sm font-medium text-on-surface-variant ml-1" htmlFor="experience">Experience level</label>
         <div className="relative">
-          <select 
+          <select
             value={formData.experienceLevel}
             onChange={(e) => handleInputChange('experienceLevel', e.target.value)}
             className="w-full appearance-none bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary/50 rounded-xl px-4 py-3.5 text-on-surface transition-all outline-none cursor-pointer" id="experience"
@@ -168,11 +168,11 @@ export default function Onboarding() {
         <label className="font-label text-sm font-medium text-on-surface-variant ml-1">Primary language</label>
         <div className="flex flex-wrap gap-2">
           {['JavaScript', 'TypeScript', 'Python', 'Go', 'Rust'].map(lang => (
-            <button 
+            <button
               key={lang}
               onClick={() => handleInputChange('primaryLanguage', lang)}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${formData.primaryLanguage === lang ? 'bg-secondary-container text-on-secondary-container border border-secondary/20 shadow-[0_0_15px_rgba(0,175,254,0.15)]' : 'bg-surface-variant text-on-surface-variant hover:bg-surface-container-high'}`} 
-              type="button" 
+              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${formData.primaryLanguage === lang ? 'bg-secondary-container text-on-secondary-container border border-secondary/20 shadow-[0_0_15px_rgba(0,175,254,0.15)]' : 'bg-surface-variant text-on-surface-variant hover:bg-surface-container-high'}`}
+              type="button"
             >
               {lang}
             </button>
@@ -185,9 +185,9 @@ export default function Onboarding() {
           <span className="text-sm font-semibold text-on-surface">Do you use AI tools daily?</span>
           <span className="text-xs text-on-surface-variant">Copilot, ChatGPT, or Cursor</span>
         </div>
-        <button 
+        <button
           onClick={() => handleInputChange('aiToolsUsedDaily', !formData.aiToolsUsedDaily)}
-          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ring-2 ring-offset-2 ring-offset-surface ${formData.aiToolsUsedDaily ? 'bg-primary-container ring-primary/20' : 'bg-surface-variant ring-transparent'}`} 
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ring-2 ring-offset-2 ring-offset-surface ${formData.aiToolsUsedDaily ? 'bg-primary-container ring-primary/20' : 'bg-surface-variant ring-transparent'}`}
           role="switch" type="button"
         >
           <span className={`${formData.aiToolsUsedDaily ? 'translate-x-5' : 'translate-x-0'} pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200`}></span>
@@ -210,10 +210,10 @@ export default function Onboarding() {
         <label className="font-label text-sm font-medium text-on-surface-variant ml-1" htmlFor="github">GitHub Username (Optional)</label>
         <div className="relative flex items-center">
           <span className="material-symbols-outlined absolute left-4 text-on-surface-variant">code</span>
-          <input 
+          <input
             value={formData.githubUsername}
             onChange={(e) => handleInputChange('githubUsername', e.target.value)}
-            className="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary/50 rounded-xl pl-12 pr-4 py-3.5 text-on-surface placeholder:text-outline transition-all outline-none" 
+            className="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary/50 rounded-xl pl-12 pr-4 py-3.5 text-on-surface placeholder:text-outline transition-all outline-none"
             id="github" placeholder="octocat" type="text"
           />
         </div>
@@ -228,7 +228,7 @@ export default function Onboarding() {
             { id: 'jetbrains', label: 'JetBrains' },
             { id: 'vim', label: 'Vim / Neovim' }
           ].map(env => (
-            <div 
+            <div
               key={env.id}
               onClick={() => handleInputChange('ide', env.id)}
               className={`p-4 rounded-xl cursor-pointer text-center font-semibold text-sm transition-all border ${formData.ide === env.id ? 'bg-primary/20 border-primary/50 text-white shadow-[0_0_15px_rgba(205,189,255,0.2)]' : 'bg-surface-container-low border-outline-variant/10 text-on-surface-variant hover:bg-surface-container-high'}`}
@@ -257,7 +257,7 @@ export default function Onboarding() {
           { id: 'interview_prep', icon: 'workspace_premium', label: 'Elite Interview Prep', desc: 'Sharpen raw logic for upcoming technical screenings.' },
           { id: 'team_benchmark', icon: 'groups', label: 'Team Benchmarking', desc: 'Audit engineering autonomy across my organization.' }
         ].map(goal => (
-           <div 
+          <div
             key={goal.id}
             onClick={() => handleInputChange('primaryGoal', goal.id)}
             className={`p-5 rounded-2xl cursor-pointer flex gap-4 transition-all border ${formData.primaryGoal === goal.id ? 'bg-secondary/10 border-secondary/50 shadow-[0_0_20px_rgba(0,175,254,0.15)]' : 'bg-surface-container-low border-outline-variant/10 hover:bg-surface-container-high'}`}
@@ -266,8 +266,8 @@ export default function Onboarding() {
               <span className="material-symbols-outlined">{goal.icon}</span>
             </div>
             <div>
-               <h4 className={`font-headline font-bold mb-1 ${formData.primaryGoal === goal.id ? 'text-white' : 'text-on-surface'}`}>{goal.label}</h4>
-               <p className="text-sm text-on-surface-variant">{goal.desc}</p>
+              <h4 className={`font-headline font-bold mb-1 ${formData.primaryGoal === goal.id ? 'text-white' : 'text-on-surface'}`}>{goal.label}</h4>
+              <p className="text-sm text-on-surface-variant">{goal.desc}</p>
             </div>
           </div>
         ))}
@@ -285,7 +285,7 @@ export default function Onboarding() {
 
   return (
     <div className="w-full flex-grow flex flex-col min-h-screen">
-      
+
       {/* Hero Ambient Background */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-primary-container opacity-10 blur-[120px] rounded-full"></div>
@@ -295,11 +295,11 @@ export default function Onboarding() {
       {/* Main Content Canvas */}
       <main className="flex-grow flex items-center justify-center px-6 py-12 relative z-10">
         <div className="max-w-xl w-full">
-          
+
           {/* Logo Section */}
           <div className="flex justify-center mb-10">
             <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate('/')}>
-              <span className="material-symbols-outlined text-primary text-3xl" style={{fontVariationSettings: "'FILL' 1"}}>psychology</span>
+              <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychology</span>
               <h1 className="font-headline font-bold text-2xl tracking-tighter text-white">CodeMind</h1>
             </div>
           </div>
@@ -308,7 +308,7 @@ export default function Onboarding() {
           <div className="glass-panel rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden group border border-outline-variant/10">
             {/* Subtle Top Edge Highlight */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-surface-bright/40 to-transparent"></div>
-            
+
             {/* Header Content */}
             <div className="mb-10 text-center">
               <div className="flex justify-between items-center mb-6">
@@ -338,37 +338,37 @@ export default function Onboarding() {
 
             {/* Form Area */}
             <div className="min-h-[300px]">
-               {currentStep === 1 && renderStep1()}
-               {currentStep === 2 && renderStep2()}
-               {currentStep === 3 && renderStep3()}
+              {currentStep === 1 && renderStep1()}
+              {currentStep === 2 && renderStep2()}
+              {currentStep === 3 && renderStep3()}
             </div>
 
             {/* CTA Group */}
             <div className="pt-8 mt-8 border-t border-outline-variant/10 flex gap-4">
               {currentStep > 1 && (
-                <button 
+                <button
                   onClick={prevStep}
-                  className="px-6 py-4 rounded-xl font-bold text-on-surface-variant hover:text-white bg-surface-container hover:bg-surface-container-high transition-all" 
+                  className="px-6 py-4 rounded-xl font-bold text-on-surface-variant hover:text-white bg-surface-container hover:bg-surface-container-high transition-all"
                   type="button"
                 >
                   Back
                 </button>
               )}
-              
+
               {currentStep < 3 ? (
-                <button 
+                <button
                   onClick={nextStep}
-                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group" 
+                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group"
                   type="button"
                 >
                   Next Step
                   <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
                 </button>
               ) : (
-                 <button 
+                <button
                   onClick={handleFinalize}
                   disabled={isSaving}
-                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100" 
+                  className="flex-1 bg-gradient-to-r from-primary-container to-secondary-container hover:scale-[1.01] active:scale-[0.98] transition-all py-4 rounded-xl font-headline font-bold text-white text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 group disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
                   type="button"
                 >
                   {isSaving ? (
@@ -390,7 +390,7 @@ export default function Onboarding() {
             <button className="text-on-surface-variant hover:text-primary text-sm font-medium transition-colors">
               Already have an account? Sign In
             </button>
-           </div>
+          </div>
 
         </div>
       </main>
@@ -398,7 +398,7 @@ export default function Onboarding() {
       {/* Shared Footer */}
       <footer className="w-full bg-[#121317] border-t border-outline-variant/10 py-6 relative z-10">
         <div className="max-w-screen-2xl mx-auto px-8 flex justify-center text-on-surface-variant text-sm font-label uppercase tracking-widest opacity-60">
-          © 2024 CodeMind AI. Built for the neon architect.
+          © 2026 CodeMind AI.
         </div>
       </footer>
 

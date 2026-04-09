@@ -6,20 +6,20 @@ export default function TargetAudience() {
 
   return (
     <div className="w-full min-h-screen bg-surface flex flex-col items-center overflow-x-hidden">
-      
+
       {/* Top Navbar */}
       <header className="w-full top-0 sticky z-50 bg-[#121317]/80 backdrop-blur-xl border-b border-outline-variant/10">
         <nav className="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
-          <div 
+          <div
             className="text-2xl font-bold tracking-tighter text-white font-headline cursor-pointer hover:opacity-80 transition-opacity flex items-center gap-2"
             onClick={() => navigate('/')}
           >
-            <span className="material-symbols-outlined text-primary text-2xl" style={{fontVariationSettings: "'FILL' 1"}}>psychology</span>
+            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychology</span>
             CodeMind
           </div>
           <div className="flex items-center space-x-4">
-            <button 
-              onClick={() => navigate('/onboarding')} 
+            <button
+              onClick={() => navigate('/onboarding')}
               className="px-6 py-2 bg-gradient-to-r from-primary-container to-secondary-container text-white rounded-xl font-semibold hover:shadow-[0_0_20px_rgba(93,33,223,0.3)] transition-all text-sm active:scale-95"
             >
               Start Full Audit
@@ -42,17 +42,17 @@ export default function TargetAudience() {
             Who is CodeMind for?
           </h1>
           <p className="text-xl md:text-2xl text-on-surface-variant font-body leading-relaxed">
-            The CodeMind Assessment Protocol is mathematically calibrated to serve three distinct pillars of modern software engineering. 
+            The CodeMind Assessment Protocol is mathematically calibrated to serve three distinct pillars of modern software engineering.
           </p>
         </section>
 
         {/* Target Audience Grid: 3 Equal Pillars */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
+
           {/* Audience 1: All Engineers */}
           <div className="glass-card rounded-[2rem] p-10 border border-outline-variant/20 hover:border-primary/50 transition-all flex flex-col gap-6 group overflow-hidden relative">
             <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
-               <span className="material-symbols-outlined text-[150px]">architecture</span>
+              <span className="material-symbols-outlined text-[150px]">architecture</span>
             </div>
             <div className="relative z-10 flex-1">
               <div className="p-4 bg-primary/10 text-primary rounded-2xl w-fit mb-6">
@@ -74,19 +74,19 @@ export default function TargetAudience() {
               </ul>
             </div>
             <div className="relative z-10 pt-6 border-t border-outline-variant/10">
-               <span className="font-headline font-black text-5xl text-primary tracking-tighter">94%</span>
-               <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">of Engineers report over-reliance on AI</p>
+              <span className="font-headline font-black text-5xl text-primary tracking-tighter">94%</span>
+              <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">of Engineers report over-reliance on AI</p>
             </div>
           </div>
 
           {/* Audience 2: B2B Engineering Teams / Managers */}
           <div className="glass-card rounded-[2rem] p-10 border border-outline-variant/20 hover:border-secondary/50 transition-all flex flex-col gap-6 group overflow-hidden relative">
             <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
-               <span className="material-symbols-outlined text-[150px]">admin_panel_settings</span>
+              <span className="material-symbols-outlined text-[150px]">admin_panel_settings</span>
             </div>
             <div className="relative z-10 flex-1">
               <div className="p-4 bg-secondary/10 text-secondary rounded-2xl w-fit mb-6">
-                 <span className="material-symbols-outlined text-4xl">groups</span>
+                <span className="material-symbols-outlined text-4xl">groups</span>
               </div>
               <h3 className="text-2xl font-headline font-bold text-white mb-4">B2B Engineering Teams</h3>
               <p className="text-on-surface-variant leading-relaxed mb-6">
@@ -104,22 +104,22 @@ export default function TargetAudience() {
               </ul>
             </div>
             <div className="relative z-10 pt-6 border-t border-outline-variant/10">
-               <span className="font-headline font-black text-5xl text-secondary tracking-tighter">Org</span>
-               <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">Level diagnostic analytics dashboard</p>
+              <span className="font-headline font-black text-5xl text-secondary tracking-tighter">Org</span>
+              <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">Level diagnostic analytics dashboard</p>
             </div>
           </div>
 
           {/* Audience 3: Tech Recruiting */}
           <div className="glass-card rounded-[2rem] p-10 border border-outline-variant/20 hover:border-tertiary-fixed-dim/50 transition-all flex flex-col gap-6 group overflow-hidden relative">
-             <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
-               <span className="material-symbols-outlined text-[150px]">verified</span>
+            <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
+              <span className="material-symbols-outlined text-[150px]">verified</span>
             </div>
             <div className="relative z-10 flex-1">
               <div className="p-4 bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim rounded-2xl w-fit mb-6">
-                 <span className="material-symbols-outlined text-4xl">workspace_premium</span>
+                <span className="material-symbols-outlined text-4xl">workspace_premium</span>
               </div>
               <h3 className="text-2xl font-headline font-bold text-white mb-4">Tech Recruiting</h3>
-               <p className="text-on-surface-variant leading-relaxed mb-6">
+              <p className="text-on-surface-variant leading-relaxed mb-6">
                 <strong>Stop sending LeetCode links.</strong> Start sending a CodeMind Silent Sprint. Validate a candidate's actual architectural reasoning in an environment where auto-complete is mathematically disabled.
               </p>
               <ul className="space-y-3 font-body text-sm text-on-surface-variant mb-8">
@@ -134,8 +134,8 @@ export default function TargetAudience() {
               </ul>
             </div>
             <div className="relative z-10 pt-6 border-t border-outline-variant/10">
-               <span className="font-headline font-black text-5xl text-tertiary-fixed-dim tracking-tighter">0%</span>
-               <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">Algorithm memorization required</p>
+              <span className="font-headline font-black text-5xl text-tertiary-fixed-dim tracking-tighter">0%</span>
+              <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-label mt-2">Algorithm memorization required</p>
             </div>
           </div>
 
@@ -150,7 +150,7 @@ export default function TargetAudience() {
           <p className="text-on-surface-variant text-lg mb-10 max-w-xl mx-auto relative z-10">
             Join the ranks of top-tier architects and product leaders mapping their cognitive sovereignty.
           </p>
-          <button 
+          <button
             onClick={() => navigate('/onboarding')}
             className="px-12 py-5 rounded-full bg-white text-black hover:bg-surface-bright hover:text-white border border-transparent transition-all active:scale-95 font-headline font-bold text-lg relative z-10 shadow-[0_10px_30px_rgba(255,255,255,0.1)]"
           >
@@ -159,12 +159,12 @@ export default function TargetAudience() {
         </section>
 
       </main>
-      
+
       {/* Footer */}
       <footer className="w-full bg-[#121317] border-t border-outline-variant/10 py-12 mt-auto">
         <div className="max-w-screen-2xl mx-auto px-12 md:flex justify-between items-center text-on-surface-variant text-sm font-label">
           <div className="uppercase tracking-widest opacity-60 mb-4 md:mb-0">
-            © 2024 CodeMind AI. Precision diagnostics for modern engineers.
+            © 2026 CodeMind AI. Precision diagnostics for modern engineers.
           </div>
           <div className="flex gap-8 opacity-80">
             <a href="#" className="hover:text-primary transition-colors">Documentation</a>
