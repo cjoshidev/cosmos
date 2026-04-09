@@ -37,11 +37,21 @@ export default function SignIn() {
         if (error) throw error;
         setInfo('Check your email for a confirmation link, then come back to sign in.');
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        // onAuthStateChange in AppContext will update session;
-        // navigate to dashboard for returning users, onboarding for new ones.
-        navigate('/dashboard');
+        
+        // Fetch profile to see if they are returning or new user
+        const { data: profile } = await supabase
+          .from('users')
+          .select('full_name')
+          .eq('id', data.user.id)
+          .single();
+
+        if (profile?.full_name) {
+          navigate('/dashboard');
+        } else {
+          navigate('/onboarding');
+        }
       }
     } catch (err) {
       setError(err.message);
@@ -77,7 +87,7 @@ export default function SignIn() {
         {/* Logo Header */}
         <div className="flex flex-col items-center space-y-4 mb-10">
           <div className="flex justify-center items-center cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate('/')}>
-            <span className="material-symbols-outlined text-primary text-4xl" style={{fontVariationSettings: "'FILL' 1"}}>psychology</span>
+            <span className="material-symbols-outlined text-primary text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychology</span>
           </div>
           <h1 className="font-headline font-bold text-3xl tracking-tight text-white">
             {mode === 'signin' ? 'Welcome back' : 'Create account'}

@@ -9,6 +9,7 @@ export default function Onboarding() {
 
   // Local state for the wizard step
   const [currentStep, setCurrentStep] = useState(1);
+  const [isChecking, setIsChecking] = useState(true);
 
   // Local state for the form fields
   const [formData, setFormData] = useState({
@@ -36,18 +37,21 @@ export default function Onboarding() {
       if (profile?.full_name) {
         // Already onboarded — go straight to dashboard
         navigate('/dashboard', { replace: true });
-      } else if (profile) {
-        // Row exists but no name yet — pre-fill whatever is saved
-        setFormData(prev => ({
-          ...prev,
-          name: profile.full_name || prev.name,
-          experienceLevel: profile.experience_level || prev.experienceLevel,
-          primaryLanguage: profile.primary_language || prev.primaryLanguage,
-          aiToolsUsedDaily: profile.ai_tools_used_daily ?? prev.aiToolsUsedDaily,
-          githubUsername: profile.github_username || prev.githubUsername,
-          ide: profile.preferred_ide || prev.ide,
-          primaryGoal: profile.primary_goal || prev.primaryGoal,
-        }));
+      } else {
+        if (profile) {
+          // Row exists but no name yet — pre-fill whatever is saved
+          setFormData(prev => ({
+            ...prev,
+            name: profile.full_name || prev.name,
+            experienceLevel: profile.experience_level || prev.experienceLevel,
+            primaryLanguage: profile.primary_language || prev.primaryLanguage,
+            aiToolsUsedDaily: profile.ai_tools_used_daily ?? prev.aiToolsUsedDaily,
+            githubUsername: profile.github_username || prev.githubUsername,
+            ide: profile.preferred_ide || prev.ide,
+            primaryGoal: profile.primary_goal || prev.primaryGoal,
+          }));
+        }
+        setIsChecking(false);
       }
     };
 
@@ -270,6 +274,14 @@ export default function Onboarding() {
       </div>
     </div>
   );
+
+  if (isChecking) {
+    return (
+      <div className="w-full min-h-screen bg-surface flex items-center justify-center">
+        <span className="material-symbols-outlined text-primary text-5xl animate-spin">refresh</span>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex-grow flex flex-col min-h-screen">
